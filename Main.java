@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
+
 class Task {
 	private int id;
 	private String title;
@@ -21,11 +22,15 @@ class Task {
 	}
 
 	int getID() {
-		return this.id;
+		return id;
 	}
 
 	String getTitle() {
-		return this.title;
+		return title;
+	}
+	
+	void updateTitle(String newTitle) {
+		this.title = newTitle;
 	}
 
 	public String toString() {
@@ -98,6 +103,16 @@ class TaskManager {
 		}
 	}
 
+	void editTask(int id, String newTitle) {
+		Task t = findTaskById(id);
+		if (t != null) {
+			t.updateTitle(newTitle);;
+		}
+		else {
+			System.out.println("Invalid");
+		}
+	}
+
 }
 
 class Menu {
@@ -112,9 +127,10 @@ class Menu {
 		System.out.println("2.Delete task");
 		System.out.println("3.Complete a task");
 		System.out.println("4.Search task");
-		System.out.println("5.Display task");
-		System.out.println("6.Display completed task");
-		System.out.println("7.Exit");
+		System.out.println("5.Edit task");
+		System.out.println("6.Display task");
+		System.out.println("7.Display completed task");
+		System.out.println("8.Exit");
 	}
 	void createTask() {
 		sc.nextLine();
@@ -153,6 +169,15 @@ class Menu {
 		Manager.searchTask(id);
 		System.out.println();
 	}
+
+	void getEdit() {
+		System.out.print("Task id > ");
+		int id = sc.nextInt();
+		sc.nextLine();
+		System.out.print("Edit title to > ");
+		String newTitle = sc.nextLine();
+		Manager.editTask(id, newTitle);
+	}
 }
 public class Main {
 	public static void main(String[] args) {
@@ -178,12 +203,15 @@ public class Main {
 					menu.getSearch();
 					break;
 				case 5:
-					menu.getDisplayTask();
+					menu.getEdit();
 					break;
 				case 6:
-					menu.getCompletedTask();
+					menu.getDisplayTask();
 					break;
 				case 7:
+					menu.getCompletedTask();
+					break;
+				case 8:
 					running = false;
 					break;
 			
