@@ -88,6 +88,16 @@ class TaskManager {
 		}
 	}
 
+	void searchTask(int id) {
+		Task t = findTaskById(id);
+		if (t != null) {
+			System.out.println(t);
+		}
+		else {
+			System.out.println("Invalid");
+		}
+	}
+
 }
 
 class Menu {
@@ -101,9 +111,10 @@ class Menu {
 		System.out.println("1.Create task");
 		System.out.println("2.Delete task");
 		System.out.println("3.Complete a task");
-		System.out.println("4.Display task");
-		System.out.println("5.Display completed task");
-		System.out.println("6.Exit");
+		System.out.println("4.Search task");
+		System.out.println("5.Display task");
+		System.out.println("6.Display completed task");
+		System.out.println("7.Exit");
 	}
 	void createTask() {
 		sc.nextLine();
@@ -135,6 +146,13 @@ class Menu {
 		Manager.displayCompletedTask();
 		System.out.println();
 	}
+
+	void getSearch() {
+		System.out.print("Task id > ");
+		int id = sc.nextInt();
+		Manager.searchTask(id);
+		System.out.println();
+	}
 }
 public class Main {
 	public static void main(String[] args) {
@@ -157,12 +175,15 @@ public class Main {
 					menu.completeTask();
 					break;
 				case 4:
-					menu.getDisplayTask();
+					menu.getSearch();
 					break;
 				case 5:
-					menu.getCompletedTask();
+					menu.getDisplayTask();
 					break;
 				case 6:
+					menu.getCompletedTask();
+					break;
+				case 7:
 					running = false;
 					break;
 			
