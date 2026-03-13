@@ -91,11 +91,10 @@ class TaskManager {
 }
 
 class Menu {
+	TaskManager Manager = new TaskManager();
 	Scanner sc;
-
-	Menu(TaskManager Manager, Scanner sc) {
+	Menu(Scanner sc) {
 		this.sc = sc;
-		this.Manager = Manager;
 	}
 
 	void menuBar() {
@@ -140,8 +139,7 @@ class Menu {
 public class Main {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
-		TaskManager Manager = new TaskManager();
-		Menu menu = new Menu(Manager,sc);
+		Menu menu = new Menu(sc);
 		boolean running = true;
 
 		while (running) {
